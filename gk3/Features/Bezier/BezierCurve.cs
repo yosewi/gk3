@@ -23,10 +23,8 @@ namespace gk3.Features.Bezier
 
             _points.Sort((a, b) => a.X.CompareTo(b.X));
             _points[0] = new PointF(MinValue, ClampValue(_points[0].Y));
-            _points[^1] = new PointF(MaxValue, ClampValue(_points[^1].Y));
+            _points[_points.Count - 1] = new PointF(MaxValue, ClampValue(_points[_points.Count - 1].Y));
         }
-
-        public BezierCurve Clone() => new BezierCurve(_points);
 
         // Punkt krzywej dla parametru t z przedziału 0..1 (suma punktów kontrolnych z wagami Bernsteina).
         public PointF Evaluate(double t)
