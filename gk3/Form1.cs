@@ -11,7 +11,7 @@ namespace gk3
         private readonly EditedImage _image = new EditedImage();
         private readonly CircularBrush _brush = new CircularBrush();
 
-        // Krzywa „Własnej funkcji”. Zostaje zapamiętana przy przełączaniu filtrów.
+        // Krzywa Własnej funkcji. Zostaje zapamiętana przy przełączaniu filtrów.
         private BezierCurve _customCurve = CurvePreset.All[0].CreateCurve();
 
         // Pozycja kursora nad obrazem (do rysowania obrysu pędzla), null gdy kursor jest poza obrazem.
@@ -27,7 +27,7 @@ namespace gk3
             UpdateModeControls();
         }
 
-        // ---------- Filtry ----------
+        // Filtry
 
         private void ConnectFilterControls()
         {
@@ -94,14 +94,14 @@ namespace gk3
             ShowImage();
         }
 
-        // ---------- Krzywa Béziera ----------
+        // Krzywa Beziera
 
         private void ConnectCurvePresets()
         {
             cbPresets.Items.AddRange(CurvePreset.All.ToArray<object>());
             cbPresets.SelectedIndex = 0;
 
-            // Wybór z listy ładuje gotową krzywą i przełącza na „Własną funkcję”.
+            // Wybór z listy ładuje gotową krzywą i przełącza na Własną funkcję.
             cbPresets.SelectionChangeCommitted += (sender, e) =>
             {
                 if (cbPresets.SelectedItem is not CurvePreset preset)
@@ -115,7 +115,7 @@ namespace gk3
             };
         }
 
-        // Dla „Własnej funkcji” edytor pozwala zmieniać krzywą, dla pozostałych filtrów tylko pokazuje wykres.
+        // Dla Własnej funkcji edytor pozwala zmieniać krzywą, dla pozostałych filtrów tylko pokazuje wykres.
         private void UpdateCurveEditor()
         {
             if (rbCustom.Checked)
@@ -124,7 +124,7 @@ namespace gk3
                 curveEditor.ShowFunction(CreateSelectedTable());
         }
 
-        // ---------- Tryb: cały obraz / pędzel ----------
+        // Tryb: cały obraz / pędzel
 
         private void ConnectBrush()
         {
@@ -176,7 +176,7 @@ namespace gk3
             };
         }
 
-        // „Zastosuj” działa na cały obraz; w trybie pędzla filtr nakłada się malując myszą.
+        // Zastosuj działa na cały obraz; w trybie pędzla filtr nakłada się malując myszą.
         private void UpdateModeControls()
         {
             btnApply.Enabled = rbWholeImage.Checked;
@@ -185,7 +185,7 @@ namespace gk3
             pbImage.Invalidate();
         }
 
-        // ---------- Wyświetlanie ----------
+        // Wyświetlanie
 
         private void ShowImage()
         {
@@ -202,7 +202,7 @@ namespace gk3
             histB.SetValues(histogram?.Blue);
         }
 
-        // ---------- Menu ----------
+        // Menu
 
         private void miOpen_Click(object? sender, EventArgs e)
         {
@@ -212,7 +212,7 @@ namespace gk3
             try
             {
                 pbImage.Image = null;
-                _image.Load(ofdOpen.FileName);
+                _image.Load(ofdOpen.FileName, pnlImage.ClientSize);
             }
             catch (Exception ex)
             {
@@ -254,7 +254,7 @@ namespace gk3
             MessageBox.Show($"{message}:\n{ex.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        // ---------- Dokumentacja ----------
+        // Dokumentacja
 
         private void miHelp_Click(object? sender, EventArgs e)
         {
@@ -283,10 +283,10 @@ namespace gk3
                 "Skróty: F1 – dokumentacja.\n\n" +
                 "Przekształcenie: każdy filtr to tablica 256 wartości f(0)..f(255). Ta sama tablica zmienia kanały " +
                 "R, G i B każdego piksela. Wynik liczymy zawsze z oryginału, więc filtr się nie kumuluje.\n\n" +
-                "Krzywa Béziera: punkt krzywej to suma punktów kontrolnych z wagami Bernsteina. Punkty są posortowane " +
+                "Krzywa Beziera: punkt krzywej to suma punktów kontrolnych z wagami Bernsteina. Punkty są posortowane " +
                 "po x, więc krzywa jest wykresem funkcji. Tablicę liczymy z 2048 próbek krzywej i interpolacji liniowej.\n\n" +
-                "Pędzel: zmienia piksele w kole x² + y² ≤ r². Przy szybkim ruchu myszy koła stawiamy co r/3 " +
-                "wzdłuż odcinka od poprzedniej pozycji.\n\n" +
+                "Pędzel: zmienia piksele w kole x² + y² ≤ r². Ruch myszy maluje wszystkie piksele w odległości ≤ r " +
+                "od odcinka z poprzedniej pozycji, pomijając koło pomalowane poprzednim ruchem.\n\n" +
                 "Histogram: liczba pikseli o danej wartości R, G i B, liczona po każdej zmianie obrazu.\n\n" +
                 "Więcej szczegółów w README i w komentarzach w kodzie.";
 

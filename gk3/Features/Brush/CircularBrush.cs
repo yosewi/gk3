@@ -21,7 +21,7 @@ namespace gk3.Features.Brush
         {
             _table = table;
             _lastPosition = position;
-            PaintLine(image, position, position);
+            PaintLine(image, position, position, skipStart: false);
         }
 
         public void ContinueStroke(EditedImage image, Point position)
@@ -29,7 +29,7 @@ namespace gk3.Features.Brush
             if (!IsPainting)
                 return;
 
-            PaintLine(image, _lastPosition, position);
+            PaintLine(image, _lastPosition, position, skipStart: true);
             _lastPosition = position;
         }
 
@@ -46,9 +46,11 @@ namespace gk3.Features.Brush
             g.DrawEllipse(Pens.White, center.X - Radius + 1, center.Y - Radius + 1, size - 2, size - 2);
         }
 
-        // Przy szybkim ruchu myszy zdarzenia przychodzą rzadko, więc stawiamy koła co kawałek
-        // wzdłuż odcinka od poprzedniej pozycji, żeby ślad nie miał dziur.
-        private void PaintLine(EditedImage image, Point from, Point to)
+        // Ruch myszy od from do to maluje wszystkie piksele w odległości ≤ R od tego odcinka,
+        // więc przy szybkim ruchu ślad nie ma dziur.
+        // Koło wokół from zostało pomalowane poprzednim ruchem, więc przy kontynuacji je pomijamy
+        // i liczymy tylko nowy kawałek śladu. Dzięki temu duży pędzel nie spowalnia malowania.
+        private void PaintLine(EditedImage image, Point from, Point to, bool skipStart)
         {
             if (_table == null || image.Original == null || image.Current == null)
                 return;
@@ -56,36 +58,39 @@ namespace gk3.Features.Brush
             using FastBitmap source = image.Original.FastLock();
             using FastBitmap target = image.Current.FastLock();
 
-            double dx = to.X - from.X;
-            double dy = to.Y - from.Y;
-            double step = Math.Max(1, Radius / 3.0);
-            int steps = Math.Max(1, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy) / step));
-
-            for (int i = 0; i <= steps; i++)
-            {
-                double t = (double)i / steps;
-                Point center = new Point((int)Math.Round(from.X + dx * t), (int)Math.Round(from.Y + dy * t));
-                PaintCircle(source, target, center, _table);
-            }
-        }
-
-        private void PaintCircle(FastBitmap source, FastBitmap target, Point center, TransformTable table)
-        {
-            int top = Math.Max(0, center.Y - Radius);
-            int bottom = Math.Min(source.Height - 1, center.Y + Radius);
-            int left = Math.Max(0, center.X - Radius);
-            int right = Math.Min(source.Width - 1, center.X + Radius);
+            int radiusSquared = Radius * Radius;
+            int top = Math.Max(0, Math.Min(from.Y, to.Y) - Radius);
+            int bottom = Math.Min(source.Height - 1, Math.Max(from.Y, to.Y) + Radius);
+            int left = Math.Max(0, Math.Min(from.X, to.X) - Radius);
+            int right = Math.Min(source.Width - 1, Math.Max(from.X, to.X) + Radius);
 
             for (int y = top; y <= bottom; y++)
             {
                 for (int x = left; x <= right; x++)
                 {
-                    int dx = x - center.X;
-                    int dy = y - center.Y;
-                    if (dx * dx + dy * dy <= Radius * Radius)
-                        target.SetPixel(x, y, table.ApplyToPixel(source.GetPixelInt(x, y)));
+                    if (skipStart && DistanceSquared(x, y, from.X, from.Y) <= radiusSquared)
+                        continue;
+
+                    if (DistanceSquaredToSegment(x, y, from, to) <= radiusSquared)
+                        target.SetPixel(x, y, _table.ApplyToPixel(source.GetPixelInt(x, y)));
                 }
             }
+        }
+
+        private static double DistanceSquared(double x1, double y1, double x2, double y2)
+        {
+            return (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
+        }
+
+        // Rzutujemy punkt na odcinek ab (t = 0 w a, t = 1 w b) i liczymy odległość od rzutu.
+        private static double DistanceSquaredToSegment(int x, int y, Point a, Point b)
+        {
+            double dx = b.X - a.X;
+            double dy = b.Y - a.Y;
+            double lengthSquared = dx * dx + dy * dy;
+            double t = lengthSquared == 0 ? 0 : Math.Clamp(((x - a.X) * dx + (y - a.Y) * dy) / lengthSquared, 0, 1);
+
+            return DistanceSquared(x, y, a.X + t * dx, a.Y + t * dy);
         }
     }
 }

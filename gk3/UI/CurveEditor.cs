@@ -5,7 +5,7 @@ using gk3.Features.Filters;
 namespace gk3.UI
 {
     // Wykres funkcji przekształcenia 0..255 -> 0..255.
-    // W trybie edycji pokazuje krzywą Béziera z punktami kontrolnymi:
+    // W trybie edycji pokazuje krzywą Beziera z punktami kontrolnymi:
     //   lewy klik w puste miejsce – dodaje punkt, przeciąganie – przesuwa, prawy klik na punkcie – usuwa.
     // W trybie podglądu tylko rysuje tablicę wybranego gotowego filtra.
     public sealed class CurveEditor : Control

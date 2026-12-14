@@ -1,3 +1,4 @@
+using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 
 namespace gk3.Features.Imaging
@@ -11,16 +12,22 @@ namespace gk3.Features.Imaging
 
         public bool IsLoaded => Original != null;
 
-        public void Load(string path)
+        // Obraz większy niż maxSize zmniejszamy proporcjonalnie, żeby mieścił się w oknie bez przewijania.
+        public void Load(string path, Size maxSize)
         {
             // Kopiujemy do formatu 32bpp ARGB (z nim pracuje FastBitmapLib).
             // Dzięki kopii plik nie zostaje zablokowany na dysku.
             Bitmap loaded;
             using (Bitmap fromFile = new Bitmap(path))
             {
-                loaded = new Bitmap(fromFile.Width, fromFile.Height, PixelFormat.Format32bppArgb);
+                double scale = Math.Min(1, Math.Min((double)maxSize.Width / fromFile.Width, (double)maxSize.Height / fromFile.Height));
+                int width = Math.Max(1, (int)Math.Round(fromFile.Width * scale));
+                int height = Math.Max(1, (int)Math.Round(fromFile.Height * scale));
+
+                loaded = new Bitmap(width, height, PixelFormat.Format32bppArgb);
                 using Graphics g = Graphics.FromImage(loaded);
-                g.DrawImage(fromFile, 0, 0, fromFile.Width, fromFile.Height);
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(fromFile, 0, 0, width, height);
             }
 
             Original?.Dispose();

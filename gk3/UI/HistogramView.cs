@@ -5,8 +5,7 @@ namespace gk3.UI
     // Wykres słupkowy histogramu jednego kanału, z osiami i siatką.
     public sealed class HistogramView : Control
     {
-        private const int MarginLeft = 40;
-        private const int MarginTop = 20;
+        private const int MarginTop = 24;
         private const int MarginRight = 12;
         private const int MarginBottom = 20;
 
@@ -42,17 +41,10 @@ namespace gk3.UI
             Invalidate();
         }
 
-        private RectangleF PlotArea => new RectangleF(
-            MarginLeft,
-            MarginTop,
-            Math.Max(1, ClientSize.Width - MarginLeft - MarginRight),
-            Math.Max(1, ClientSize.Height - MarginTop - MarginBottom));
-
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
             Graphics g = e.Graphics;
-            RectangleF area = PlotArea;
 
             using Font font = new Font(Font.FontFamily, 7f);
             using Font titleFont = new Font(Font.FontFamily, 8f, FontStyle.Bold);
@@ -61,6 +53,14 @@ namespace gk3.UI
             int maxCount = _values == null || _values.Length == 0 ? 0 : _values.Max();
             int yStep = ChooseGridStep(maxCount);
             int yMax = Math.Max(yStep, (maxCount + yStep - 1) / yStep * yStep);
+
+            // Lewy margines dopasowujemy do najdłuższego podpisu osi Y, żeby się mieścił.
+            float marginLeft = g.MeasureString(yMax.ToString(), font).Width + 6;
+            RectangleF area = new RectangleF(
+                marginLeft,
+                MarginTop,
+                Math.Max(1, ClientSize.Width - marginLeft - MarginRight),
+                Math.Max(1, ClientSize.Height - MarginTop - MarginBottom));
 
             DrawGrid(g, area, font, yStep, yMax);
 
@@ -86,7 +86,7 @@ namespace gk3.UI
                 g.DrawString(v.ToString(), font, Brushes.Black, x, area.Bottom + 2, centered);
             }
 
-            // Oś Y: liczba pikseli, co „ładny” krok.
+            // Oś Y: liczba pikseli, co w miarę ładny krok.
             for (int v = 0; v <= yMax; v += yStep)
             {
                 float y = area.Bottom - (float)v / yMax * area.Height;

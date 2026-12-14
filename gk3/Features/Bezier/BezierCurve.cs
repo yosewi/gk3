@@ -3,9 +3,9 @@ using gk3.Mathematics;
 
 namespace gk3.Features.Bezier
 {
-    // Krzywa Béziera opisująca funkcję przekształcenia jasności.
+    // Krzywa Beziera opisująca funkcję przekształcenia jasności.
     // Punkty kontrolne mają współrzędne 0..255 i są posortowane rosnąco po X,
-    // pierwszy leży na x = 0, ostatni na x = 255. Dzięki temu krzywa jest wykresem funkcji.
+    // pierwszy leży na x = 0, ostatni na x = 255.
     public sealed class BezierCurve
     {
         public const float MinValue = 0;

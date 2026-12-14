@@ -2,7 +2,7 @@ using FastBitmapLib;
 
 namespace gk3.Features.Filters
 {
-    // Funkcja przekształcenia f: [0..255] -> [0..255] zapisana jako tablica 256 wartości (tzw. LUT, lookup table).
+    // Funkcja przekształcenia f: [0..255] -> [0..255] zapisana jako tablica 256 wartości.
     // Ta sama tablica jest stosowana do kanałów R, G i B.
     public sealed class TransformTable
     {
