@@ -18,11 +18,8 @@ namespace gk3.UI
         private const float HitRadius = 7;
 
         private BezierCurve? _curve;
-        private LookupTable? _previewTable;
+        private TransformTable? _previewTable;
         private int _draggedPoint = -1;
-
-        // Zgłaszane przy każdej zmianie krzywej przez użytkownika.
-        public event EventHandler? CurveChanged;
 
         public CurveEditor()
         {
@@ -41,7 +38,7 @@ namespace gk3.UI
         }
 
         // Tryb podglądu: sam wykres tablicy, bez edycji.
-        public void ShowFunction(LookupTable table)
+        public void ShowFunction(TransformTable table)
         {
             _curve = null;
             _previewTable = table;
@@ -103,12 +100,12 @@ namespace gk3.UI
             {
                 _draggedPoint = hit >= 0 ? hit : _curve.InsertPoint(ToValue(e.Location));
                 if (hit < 0 && _draggedPoint >= 0)
-                    OnCurveChanged();
+                    Invalidate();
             }
             else if (e.Button == MouseButtons.Right && hit >= 0)
             {
                 if (_curve.RemovePoint(hit))
-                    OnCurveChanged();
+                    Invalidate();
             }
         }
 
@@ -121,7 +118,7 @@ namespace gk3.UI
             if (_draggedPoint >= 0)
             {
                 _curve.MovePoint(_draggedPoint, ToValue(e.Location));
-                OnCurveChanged();
+                Invalidate();
             }
             else
             {
@@ -133,12 +130,6 @@ namespace gk3.UI
         {
             base.OnMouseUp(e);
             _draggedPoint = -1;
-        }
-
-        private void OnCurveChanged()
-        {
-            Invalidate();
-            CurveChanged?.Invoke(this, EventArgs.Empty);
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -208,10 +199,10 @@ namespace gk3.UI
             }
         }
 
-        private void DrawTable(Graphics g, LookupTable table)
+        private void DrawTable(Graphics g, TransformTable table)
         {
-            PointF[] points = new PointF[LookupTable.Size];
-            for (int x = 0; x < LookupTable.Size; x++)
+            PointF[] points = new PointF[TransformTable.Size];
+            for (int x = 0; x < TransformTable.Size; x++)
             {
                 points[x] = ToScreen(new PointF(x, table[x]));
             }

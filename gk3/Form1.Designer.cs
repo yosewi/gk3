@@ -36,6 +36,7 @@
             miExit = new ToolStripMenuItem();
             miEdit = new ToolStripMenuItem();
             miReset = new ToolStripMenuItem();
+            miHelp = new ToolStripMenuItem();
             ofdOpen = new OpenFileDialog();
             sfdSave = new SaveFileDialog();
             pnlImage = new Panel();
@@ -74,7 +75,7 @@
             //
             // menuStrip1
             //
-            menuStrip1.Items.AddRange(new ToolStripItem[] { miFile, miEdit });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { miFile, miEdit, miHelp });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1204, 24);
@@ -129,6 +130,13 @@
             miReset.Size = new Size(180, 22);
             miReset.Text = "Przywróć oryginał";
             miReset.Click += ResetImage;
+            //
+            // miHelp
+            //
+            miHelp.Name = "miHelp";
+            miHelp.Size = new Size(110, 20);
+            miHelp.Text = "Dokumentacja (F1)";
+            miHelp.Click += miHelp_Click;
             //
             // ofdOpen
             //
@@ -443,6 +451,7 @@
         private ToolStripMenuItem miExit;
         private ToolStripMenuItem miEdit;
         private ToolStripMenuItem miReset;
+        private ToolStripMenuItem miHelp;
         private OpenFileDialog ofdOpen;
         private SaveFileDialog sfdSave;
         private Panel pnlImage;

@@ -2,15 +2,15 @@ using FastBitmapLib;
 
 namespace gk3.Features.Filters
 {
-    // Funkcja przekształcenia f: [0..255] -> [0..255] zapisana jako tablica 256 wartości (tablica LUT).
+    // Funkcja przekształcenia f: [0..255] -> [0..255] zapisana jako tablica 256 wartości (tzw. LUT, lookup table).
     // Ta sama tablica jest stosowana do kanałów R, G i B.
-    public sealed class LookupTable
+    public sealed class TransformTable
     {
         public const int Size = 256;
 
         private readonly byte[] _values;
 
-        public LookupTable(byte[] values)
+        public TransformTable(byte[] values)
         {
             _values = values;
         }
@@ -18,7 +18,7 @@ namespace gk3.Features.Filters
         public byte this[int input] => _values[input];
 
         // Tworzy tablicę z dowolnej funkcji, obcinając wynik do przedziału 0..255.
-        public static LookupTable FromFunction(Func<double, double> function)
+        public static TransformTable FromFunction(Func<double, double> function)
         {
             byte[] values = new byte[Size];
             for (int x = 0; x < Size; x++)
@@ -26,7 +26,7 @@ namespace gk3.Features.Filters
                 values[x] = ClampToByte(function(x));
             }
 
-            return new LookupTable(values);
+            return new TransformTable(values);
         }
 
         public static byte ClampToByte(double value)
@@ -34,7 +34,7 @@ namespace gk3.Features.Filters
             return (byte)Math.Round(Math.Clamp(value, 0, 255));
         }
 
-        // Przekształca jeden piksel zapisany jako int w formacie ARGB. Kanał alfa bez zmian.
+        // Przekształca jeden piksel zapisany jako int w formacie ARGB.
         public int ApplyToPixel(int argb)
         {
             int a = (argb >> 24) & 0xFF;

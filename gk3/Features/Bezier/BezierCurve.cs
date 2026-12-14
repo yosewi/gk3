@@ -91,7 +91,7 @@ namespace gk3.Features.Bezier
 
         // Zamienia krzywą na tablicę: dla każdego x = 0..255 szukamy y na gęsto spróbkowanej krzywej.
         // Ponieważ punkty kontrolne są rosnące po X, X(t) też rośnie, więc wystarczy przejść próbki raz.
-        public LookupTable ToLookupTable(int samples = 2048)
+        public TransformTable ToTransformTable(int samples = 2048)
         {
             PointF[] curve = new PointF[samples + 1];
             for (int k = 0; k <= samples; k++)
@@ -99,9 +99,9 @@ namespace gk3.Features.Bezier
                 curve[k] = Evaluate((double)k / samples);
             }
 
-            byte[] values = new byte[LookupTable.Size];
+            byte[] values = new byte[TransformTable.Size];
             int segment = 0;
-            for (int x = 0; x < LookupTable.Size; x++)
+            for (int x = 0; x < TransformTable.Size; x++)
             {
                 while (segment < samples - 1 && curve[segment + 1].X < x)
                     segment++;
@@ -112,10 +112,10 @@ namespace gk3.Features.Bezier
                     ? a.Y + (b.Y - a.Y) * (x - a.X) / (b.X - a.X)
                     : b.Y;
 
-                values[x] = LookupTable.ClampToByte(y);
+                values[x] = TransformTable.ClampToByte(y);
             }
 
-            return new LookupTable(values);
+            return new TransformTable(values);
         }
 
         private static float ClampValue(float value) => Math.Clamp(value, MinValue, MaxValue);

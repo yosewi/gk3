@@ -9,7 +9,7 @@ namespace gk3.Features.Brush
     // nie nakłada filtra kilka razy.
     public sealed class CircularBrush
     {
-        private LookupTable? _table;
+        private TransformTable? _table;
         private Point _lastPosition;
 
         public int Radius { get; set; } = 50;
@@ -17,7 +17,7 @@ namespace gk3.Features.Brush
         public bool IsPainting => _table != null;
 
         // Tablicę dostajemy raz na początku pociągnięcia, a nie przy każdym ruchu myszy.
-        public void StartStroke(EditedImage image, Point position, LookupTable table)
+        public void StartStroke(EditedImage image, Point position, TransformTable table)
         {
             _table = table;
             _lastPosition = position;
@@ -69,7 +69,7 @@ namespace gk3.Features.Brush
             }
         }
 
-        private void PaintCircle(FastBitmap source, FastBitmap target, Point center, LookupTable table)
+        private void PaintCircle(FastBitmap source, FastBitmap target, Point center, TransformTable table)
         {
             int top = Math.Max(0, center.Y - Radius);
             int bottom = Math.Min(source.Height - 1, center.Y + Radius);

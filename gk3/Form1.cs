@@ -73,7 +73,7 @@ namespace gk3
         }
 
         // Tablica przekształcenia dla filtra zaznaczonego w interfejsie.
-        private LookupTable CreateSelectedTable()
+        private TransformTable CreateSelectedTable()
         {
             double parameter = (double)nudParam.Value;
 
@@ -81,7 +81,7 @@ namespace gk3
             if (rbBrightness.Checked) return FunctionFilters.Brightness(parameter);
             if (rbGamma.Checked) return FunctionFilters.Gamma(parameter);
             if (rbContrast.Checked) return FunctionFilters.Contrast(parameter);
-            if (rbCustom.Checked) return _customCurve.ToLookupTable();
+            if (rbCustom.Checked) return _customCurve.ToTransformTable();
             return FunctionFilters.Identity();
         }
 
@@ -252,6 +252,45 @@ namespace gk3
         private static void ShowError(string message, Exception ex)
         {
             MessageBox.Show($"{message}:\n{ex.Message}", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+
+        // ---------- Dokumentacja ----------
+
+        private void miHelp_Click(object? sender, EventArgs e)
+        {
+            ShowDocumentation();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F1)
+            {
+                ShowDocumentation();
+                return true;
+            }
+
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        private void ShowDocumentation()
+        {
+            string text =
+                "Obsługa: File → Otwórz wczytuje obraz. Wybierz filtr w panelu „Filtry”. W trybie „Cały obraz” " +
+                "przycisk Zastosuj przekształca cały obraz, a w trybie „Pędzel kołowy” filtr nakłada się, " +
+                "malując lewym przyciskiem myszy (promień ustawia suwak). Reset przywraca oryginał.\n\n" +
+                "Edytor krzywej (Własna funkcja): lewy klik w puste miejsce dodaje punkt, przeciąganie przesuwa punkt, " +
+                "prawy klik na punkcie go usuwa. Lista „Gotowe krzywe” wczytuje przykładową krzywą.\n\n" +
+                "Skróty: F1 – dokumentacja.\n\n" +
+                "Przekształcenie: każdy filtr to tablica 256 wartości f(0)..f(255). Ta sama tablica zmienia kanały " +
+                "R, G i B każdego piksela. Wynik liczymy zawsze z oryginału, więc filtr się nie kumuluje.\n\n" +
+                "Krzywa Béziera: punkt krzywej to suma punktów kontrolnych z wagami Bernsteina. Punkty są posortowane " +
+                "po x, więc krzywa jest wykresem funkcji. Tablicę liczymy z 2048 próbek krzywej i interpolacji liniowej.\n\n" +
+                "Pędzel: zmienia piksele w kole x² + y² ≤ r². Przy szybkim ruchu myszy koła stawiamy co r/3 " +
+                "wzdłuż odcinka od poprzedniej pozycji.\n\n" +
+                "Histogram: liczba pikseli o danej wartości R, G i B, liczona po każdej zmianie obrazu.\n\n" +
+                "Więcej szczegółów w README i w komentarzach w kodzie.";
+
+            MessageBox.Show(this, text, "Dokumentacja", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
