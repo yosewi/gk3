@@ -327,7 +327,7 @@
             rbCustom.Name = "rbCustom";
             rbCustom.Size = new Size(156, 19);
             rbCustom.TabIndex = 5;
-            rbCustom.Text = "Własna funkcja (Bezier)";
+            rbCustom.Text = "Własna funkcja";
             rbCustom.UseVisualStyleBackColor = true;
             //
             // lblParam

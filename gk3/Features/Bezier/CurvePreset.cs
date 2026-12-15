@@ -23,9 +23,9 @@ namespace gk3.Features.Bezier
             new CurvePreset("Negacja", new PointF(0, 255), new PointF(255, 0)),
             new CurvePreset("Rozjaśnienie", new PointF(0, 0), new PointF(60, 200), new PointF(255, 255)),
             new CurvePreset("Przyciemnienie", new PointF(0, 0), new PointF(195, 55), new PointF(255, 255)),
-            new CurvePreset("Większy kontrast (S)", new PointF(0, 0), new PointF(110, 0), new PointF(145, 255), new PointF(255, 255)),
+            new CurvePreset("Większy kontrast", new PointF(0, 0), new PointF(110, 0), new PointF(145, 255), new PointF(255, 255)),
             new CurvePreset("Mniejszy kontrast", new PointF(0, 60), new PointF(128, 128), new PointF(255, 195)),
-            new CurvePreset("Fala (solaryzacja)", new PointF(0, 0), new PointF(50, 255), new PointF(100, 255), new PointF(150, 0), new PointF(200, 0), new PointF(255, 255)),
+            new CurvePreset("Fala", new PointF(0, 0), new PointF(50, 255), new PointF(100, 255), new PointF(150, 0), new PointF(200, 0), new PointF(255, 255)),
         };
     }
 }
