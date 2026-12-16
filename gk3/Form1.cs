@@ -1,6 +1,7 @@
 using gk3.Features.Bezier;
 using gk3.Features.Brush;
 using gk3.Features.Filters;
+using gk3.Features.Gradients;
 using gk3.Features.Histogram;
 using gk3.Features.Imaging;
 
@@ -217,6 +218,14 @@ namespace gk3
             ShowImage();
         }
 
+        // Generuje obraz i ustawia go jako edytowany obraz.
+        private void miGenerate_Click(object? sender, EventArgs e)
+        {
+            pbImage.Image = null;
+            _image.SetImage(GradientImage.Create(pnlImage.ClientSize));
+            ShowImage();
+        }
+
         private void miSave_Click(object? sender, EventArgs e)
         {
             if (!_image.IsLoaded || sfdSave.ShowDialog() != DialogResult.OK)
@@ -282,6 +291,10 @@ namespace gk3
                 "Pędzel: zmienia piksele w kole x² + y² ≤ r². Ruch myszy maluje wszystkie piksele w odległości ≤ r " +
                 "od odcinka z poprzedniej pozycji, pomijając koło pomalowane poprzednim ruchem.\n\n" +
                 "Histogram: liczba pikseli o danej wartości R, G i B, liczona po każdej zmianie obrazu.\n\n" +
+                "Gradienty: przycisk Wygeneruj obraz tworzy obraz z trzema paskami (czerwony, zielony i niebieski do białego). " +
+                "Każdy pasek ma 4 wiersze po 32 poziomy, interpolowane w RGB, HSV, Lab i Oklab. Oba kolory zamieniamy " +
+                "na daną przestrzeń, interpolujemy liniowo każdą składową i wracamy do sRGB. W HSV biały nie ma odcienia, " +
+                "więc bierze odcień drugiego koloru.\n\n" +
                 "Więcej szczegółów w README i w komentarzach w kodzie.";
 
             MessageBox.Show(this, text, "Dokumentacja", MessageBoxButtons.OK, MessageBoxIcon.Information);

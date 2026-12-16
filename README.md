@@ -34,3 +34,12 @@ Koło z poprzedniej pozycji jest już pomalowane, więc liczymy tylko nowy kawa�
 
 Dla kanałów R, G i B liczymy, ile pikseli ma każdą wartość od 0 do 255.
 Histogram odświeżamy po każdej zmianie obrazu, a przy pędzlu po puszczeniu przycisku myszy.
+
+## Generowany obraz
+
+Przycisk Wygeneruj obraz na pasku menu tworzy obraz z trzema paskami: czerwony, zielony i niebieski przechodzący w biel. Paski leżą jeden pod drugim bez przerw, a po prawej są podpisy wierszy.
+Każdy pasek ma 4 wiersze po 32 poziomy, interpolowane w RGB, HSV, Lab i Oklab. Ekran traktujemy jako sRGB.
+Oba kolory zamieniamy na daną przestrzeń, interpolujemy liniowo każdą składową i wracamy do sRGB. Kolory spoza zakresu przycinamy.
+Lab i Oklab liczymy z liniowego RGB, czyli po usunięciu krzywej gamma sRGB. W Lab biel odniesienia jest taka jak na wykładzie: X = 94,81, Y = 100, Z = 107,3.
+W HSV biały nie ma odcienia, więc bierze odcień drugiego koloru. Dla tych kolorów HSV daje wtedy to samo co RGB.
+Wygenerowany obraz można dalej przekształcać filtrami i zapisać.

@@ -30,9 +30,15 @@ namespace gk3.Features.Imaging
                 g.DrawImage(fromFile, 0, 0, width, height);
             }
 
+            SetImage(loaded);
+        }
+
+        // Ustawia nowy obraz. Bitmapa musi być w formacie 32bpp ARGB.
+        public void SetImage(Bitmap image)
+        {
             Original?.Dispose();
             Current?.Dispose();
-            Original = loaded;
+            Original = image;
             Current = new Bitmap(Original);
         }
 

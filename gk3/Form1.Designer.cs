@@ -31,6 +31,7 @@
             menuStrip1 = new MenuStrip();
             miFile = new ToolStripMenuItem();
             miOpen = new ToolStripMenuItem();
+            miGenerate = new ToolStripMenuItem();
             miSave = new ToolStripMenuItem();
             miSeparator1 = new ToolStripSeparator();
             miExit = new ToolStripMenuItem();
@@ -75,7 +76,7 @@
             //
             // menuStrip1
             //
-            menuStrip1.Items.AddRange(new ToolStripItem[] { miFile, miEdit, miHelp });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { miFile, miEdit, miGenerate, miHelp });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1204, 24);
@@ -96,6 +97,13 @@
             miOpen.Size = new Size(190, 22);
             miOpen.Text = "Otwórz...";
             miOpen.Click += miOpen_Click;
+            //
+            // miGenerate
+            //
+            miGenerate.Name = "miGenerate";
+            miGenerate.Size = new Size(102, 20);
+            miGenerate.Text = "Wygeneruj obraz";
+            miGenerate.Click += miGenerate_Click;
             //
             // miSave
             //
@@ -446,6 +454,7 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem miFile;
         private ToolStripMenuItem miOpen;
+        private ToolStripMenuItem miGenerate;
         private ToolStripMenuItem miSave;
         private ToolStripSeparator miSeparator1;
         private ToolStripMenuItem miExit;
