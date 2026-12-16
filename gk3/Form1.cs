@@ -28,7 +28,6 @@ namespace gk3
         }
 
         // Filtry
-
         private void ConnectFilterControls()
         {
             foreach (RadioButton radio in new[] { rbNone, rbNegation, rbBrightness, rbGamma, rbContrast, rbCustom })
@@ -95,7 +94,6 @@ namespace gk3
         }
 
         // Krzywa Beziera
-
         private void ConnectCurvePresets()
         {
             cbPresets.Items.AddRange(CurvePreset.All.ToArray<object>());
@@ -125,7 +123,6 @@ namespace gk3
         }
 
         // Tryb: cały obraz / pędzel
-
         private void ConnectBrush()
         {
             _brush.Radius = tbBrushRadius.Value;
@@ -186,7 +183,6 @@ namespace gk3
         }
 
         // Wyświetlanie
-
         private void ShowImage()
         {
             pbImage.Image = _image.Current;
@@ -203,7 +199,6 @@ namespace gk3
         }
 
         // Menu
-
         private void miOpen_Click(object? sender, EventArgs e)
         {
             if (ofdOpen.ShowDialog() != DialogResult.OK)
@@ -255,7 +250,6 @@ namespace gk3
         }
 
         // Dokumentacja
-
         private void miHelp_Click(object? sender, EventArgs e)
         {
             ShowDocumentation();
